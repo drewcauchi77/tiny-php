@@ -1,0 +1,49 @@
+{
+    "name": "drewcauchi77/tiny-php",
+    "description": "A tiny PHP server for simple projects.",
+    "type": "project",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Drewcauchi77\\TinyPhp\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Andrew Cauchi",
+            "email": "drewcauchi@gmail.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "php": "^8.4",
+        "guzzlehttp/guzzle": "^7.10"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "rector/rector": "^2.3",
+        "pestphp/pest": "^4.3",
+        "pestphp/pest-plugin-type-coverage": "^4.0"
+    },
+    "scripts": {
+        "quality": "./vendor/bin/rector",
+        "t:quality": "./vendor/bin/rector --dry-run",
+        "t:unit": "./vendor/bin/pest --parallel --coverage --exactly=100.0",
+        "t:types": "./vendor/bin/phpstan analyse --memory-limit=2G",
+        "t:coverage": "./vendor/bin/pest --type-coverage --min=100",
+        "t:test": [
+            "@t:types",
+            "@t:unit",
+            "@t:coverage"
+        ],
+        "t": [
+            "@t:quality",
+            "@t:test"
+        ]
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    }
+}

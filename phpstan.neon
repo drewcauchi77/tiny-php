@@ -1,0 +1,10 @@
+parameters:
+    phpVersion: 80400
+    paths:
+        - public
+        - src
+        - tests
+
+    level: max
+
+    tmpDir: ./tmp/phpstan
